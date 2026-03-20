@@ -1,6 +1,6 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# ── Dependencies ──────────────────────────────────────────────
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +10,48 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# ── Next.js ───────────────────────────────────────────────────
 /.next/
 /out/
-
-# production
 /build
 
-# misc
-.DS_Store
-*.pem
+# ── Environment & Secrets (NEVER commit these) ────────────────
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.production
+# .env.example is intentionally committed — it has no real values
 
-# debug
+# ── Database ──────────────────────────────────────────────────
+# Generated Prisma client (rebuilt via `prisma generate`)
+/src/generated/
+
+# ── Testing artifacts ─────────────────────────────────────────
+/coverage
+/playwright-report/
+/test-results/
+
+# ── Claude Code & local tooling ───────────────────────────────
+# Personal Claude Code settings and local permissions
+.claude/settings.local.json
+# ECC framework installation (local tooling, not project code)
+.ecc/
+
+# ── Misc ──────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.pem
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
+# ── Vercel ────────────────────────────────────────────────────
 .vercel
 
-# typescript
+# ── TypeScript ────────────────────────────────────────────────
 *.tsbuildinfo
 next-env.d.ts
