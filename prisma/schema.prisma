@@ -1,0 +1,27 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model SwmsDocument {
+  id                    String    @id @default(uuid())
+  tradeType             String
+  state                 String
+  siteAddress           String
+  swmsJson              Json
+  stripeSessionId       String?
+  stripePaymentIntentId String?
+  paidAt                DateTime?
+  downloadCount         Int       @default(0)
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([stripeSessionId])
+}
