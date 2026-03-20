@@ -1,0 +1,92 @@
+/**
+ * SWMS AI — Design System
+ * Aesthetic: Light, matte, calm — Notion/Linear light mode character.
+ *
+ * ─── Typography ────────────────────────────────────────────
+ * UI:   DM Sans 400 / 500 / 600
+ *       Clean geometric sans with subtle warmth. Not Inter.
+ *       Strong at small sizes on mobile screens.
+ * Code: Geist Mono
+ *       Document IDs, technical strings.
+ *
+ * ─── Colour Palette ────────────────────────────────────────
+ *
+ * Canvas (page backgrounds — warm off-white)
+ *   canvas-100  #F7F6F3  — page background
+ *   canvas-200  #EEECE8  — section alternates, dividers
+ *   canvas-300  #E5E3DF  — subtle borders
+ *
+ * Stone (warm-toned neutral text & borders)
+ *   stone-900  #1A1915  — primary text (not harsh pure black)
+ *   stone-700  #504E4A  — strong secondary text
+ *   stone-600  #6B6860  — secondary text
+ *   stone-500  #8C8A87  — muted text, placeholders
+ *   stone-400  #B5B3AF  — disabled text
+ *   stone-300  #D4D2CE  — strong border
+ *   stone-200  #E7E5E1  — default border
+ *   stone-100  #F5F4F1  — hover surface
+ *
+ * Teal (primary — WCAG AA: 5.6:1 on white)
+ *   teal-700  #1B6B6B  — primary buttons, focus rings, links
+ *   teal-800  #155757  — button hover
+ *   teal-900  #104343  — button active/pressed
+ *   teal-100  #DCF0EF  — muted teal bg (badge, highlight)
+ *   teal-50   #F0F8F8  — lightest teal bg
+ *
+ * Status (muted — not neon, not alarming)
+ *   emerald-700  #047857  — success text
+ *   emerald-50   #ECFDF5  — success bg
+ *   emerald-200  #A7F3D0  — success border
+ *   rose-700     #BE123C  — error text
+ *   rose-50      #FFF1F2  — error bg
+ *   rose-200     #FECDD3  — error border
+ *   amber-700    #B45309  — warning text
+ *   amber-50     #FFFBEB  — warning bg
+ *   amber-200    #FDE68A  — warning border
+ *
+ * ─── Components ────────────────────────────────────────────
+ *
+ * Button / primary
+ *   bg-teal-700 hover:bg-teal-800 active:brightness-90
+ *   text-white font-semibold rounded-lg border border-teal-800
+ *   No shadow. Flat. Hover: darker fill only.
+ *
+ * Button / secondary
+ *   bg-white hover:bg-stone-50 border border-stone-200
+ *   text-stone-900 font-medium rounded-lg
+ *
+ * Button / ghost
+ *   bg-transparent hover:bg-stone-100
+ *   text-stone-600 hover:text-stone-900 rounded-lg
+ *
+ * Card
+ *   bg-white border border-stone-200 rounded-xl (12px)
+ *   No shadow. Hover: border-stone-300.
+ *
+ * Input
+ *   bg-white border border-stone-200 rounded-lg
+ *   focus: border-teal-700, ring-2 ring-teal-700/20
+ *   placeholder: text-stone-400
+ *
+ * Badge / default    bg-stone-100  text-stone-600  border-stone-200
+ * Badge / primary    bg-teal-50    text-teal-700   border-teal-200
+ * Badge / success    bg-emerald-50 text-emerald-700 border-emerald-200
+ * Badge / warning    bg-amber-50   text-amber-700  border-amber-200
+ * Badge / danger     bg-rose-50    text-rose-700   border-rose-200
+ *
+ * Risk / low     badge: success
+ * Risk / medium  badge: warning
+ * Risk / high    bg-orange-50 text-orange-700 border-orange-200
+ * Risk / extreme badge: danger
+ *
+ * ─── Layout ────────────────────────────────────────────────
+ * Mobile-first baseline: 375px
+ * Max content width: 4xl (56rem) for focused flows,
+ *                    7xl (80rem) for preview/document
+ *
+ * ─── Motion ────────────────────────────────────────────────
+ * fade-in-up:    0.2s ease-out — chat messages
+ * scale-in:      0.35s spring  — success circle
+ * draw-check:    0.55s ease-out — checkmark stroke
+ * All durations intentionally short — feels fast and reliable.
+ */

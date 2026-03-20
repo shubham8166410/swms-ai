@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
+@theme {
+  /* ─── Typography ─────────────────────────────────── */
+  --font-sans: var(--font-dm-sans), 'system-ui', sans-serif;
+  --font-mono: var(--font-geist-mono), 'Courier New', monospace;
+
+  /* ─── Canvas — warm off-white page backgrounds ───── */
+  --color-canvas-50:  #FAFAF8;
+  --color-canvas-100: #F7F6F3;
+  --color-canvas-200: #EEECE8;
+  --color-canvas-300: #E5E3DF;
+
+  /* ─── Stone — warm neutral text & borders ─────────── */
+  --color-stone-50:  #FAFAF9;
+  --color-stone-100: #F5F4F1;
+  --color-stone-200: #E7E5E1;
+  --color-stone-300: #D4D2CE;
+  --color-stone-400: #B5B3AF;
+  --color-stone-500: #8C8A87;
+  --color-stone-600: #6B6860;
+  --color-stone-700: #504E4A;
+  --color-stone-800: #353330;
+  --color-stone-900: #1A1915;
+
+  /* ─── Teal — primary action (WCAG AA on white: 5.6:1) */
+  --color-teal-50:  #F0F8F8;
+  --color-teal-100: #DCF0EF;
+  --color-teal-200: #B5DCDC;
+  --color-teal-300: #7EC2C2;
+  --color-teal-400: #45A3A3;
+  --color-teal-500: #268686;
+  --color-teal-600: #1D7A78;
+  --color-teal-700: #1B6B6B;
+  --color-teal-800: #155757;
+  --color-teal-900: #104343;
+
+  /* ─── Status — muted, not neon ────────────────────── */
+  --color-emerald-50:  #ECFDF5;
+  --color-emerald-100: #D1FAE5;
+  --color-emerald-200: #A7F3D0;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065F46;
+
+  --color-rose-50:   #FFF1F2;
+  --color-rose-100:  #FFE4E6;
+  --color-rose-200:  #FECDD3;
+  --color-rose-700:  #BE123C;
+
+  --color-amber-50:  #FFFBEB;
+  --color-amber-100: #FEF3C7;
+  --color-amber-200: #FDE68A;
+  --color-amber-700: #B45309;
+
+  /* ─── Greys for utility ────────────────────────────── */
+  --color-gray-50:  #F9FAFB;
+  --color-gray-100: #F3F4F6;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1F2937;
+  --color-gray-900: #111827;
+}
+
+/* ─── Base ─────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #F7F6F3;
+  --foreground: #1A1915;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*,
+::before,
+::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.65;
+}
+
+/* ─── Chat scroll area ─────────────────────────────── */
+.chat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #E5E3DF transparent;
+}
+.chat-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.chat-scroll::-webkit-scrollbar-thumb {
+  background: #D4D2CE;
+  border-radius: 4px;
+}
+
+/* ─── Chat message entrance ────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.2s ease-out both;
+}
+
+/* ─── Success checkmark draw ───────────────────────── */
+@keyframes draw-check {
+  from { stroke-dashoffset: 100; }
+  to   { stroke-dashoffset: 0; }
+}
+.animate-draw-check {
+  stroke-dasharray: 100;
+  animation: draw-check 0.55s ease-out 0.25s both;
+}
+
+/* ─── Success circle entrance ──────────────────────── */
+@keyframes scale-in {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.animate-scale-in {
+  animation: scale-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ─── Global focus ring ────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #1B6B6B;
+  outline-offset: 2px;
 }
